@@ -1,0 +1,26 @@
+﻿ID,Nome_Obra,Risco_Estrutural_Mitigado,Custo_Obras_R$
+1,Recuperação Estrutural de Pilares do Subsolo,64,208000
+2,Impermeabilização da Laje de Cobertura,39,274000
+3,Substituição do Barramento Elétrico Principal,82,95000
+4,Modernização dos Elevadores Sociais,40,100000
+5,Individualização da Rede de Gás Encanado,50,163000
+6,Instalação de Sistema de Alarme de Incêndio,57,32000
+7,Reforma e Pintura de Fachada Externa,44,284000
+8,Troca do Cabeamento de Para-Raios (SPDA),89,20000
+9,Automação do Sistema de Recalque de Água,40,49000
+10,Troca de Esquadrias e Vidros Danificados,86,85000
+11,Reforma da Portaria e Controle de Acesso,46,100000
+12,Instalação de Sistema de Câmeras CFTV IP,76,17000
+13,Adaptação de Acessibilidade (Rampas e Plataformas),39,114000
+14,Recuperação do Piso da Garagem,88,214000
+15,Substituição de Tubulação de Água Pluvial,46,190000
+16,Instalação de Gerador de Emergência Pro,36,165000
+17,Reforma do Reservatório Inferior de Água,98,224000
+18,Troca de Iluminação para LED com Sensores,55,242000
+19,Manutenção da Casa de Máquinas de Elevadores,79,214000
+20,Reforma do Salão de Festas e Áreas Comuns,43,219000
+21,Instalação de Portões Automáticos Rápidos,96,12000
+22,Adequação do Sistema de Exaustão de Garagem,39,294000
+23,Revisão do Telhado e Calhas Coletoras,52,188000
+24,Troca da Cerca Elétrica e Barreiras Infravermelhas,79,192000
+25,Paisagismo e Drenagem dos Jardins,80,50000

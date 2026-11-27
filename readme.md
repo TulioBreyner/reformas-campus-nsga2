@@ -4,7 +4,7 @@ Otimização multiobjetivo com o algoritmo **NSGA-II**, usando a biblioteca [pym
 
 ## Requisitos
 
-- Python 3.9+
+- Python 3.11+
 - Dependências listadas em `requirements.txt`
 
 ## Instalação
