@@ -1,8 +1,10 @@
+from pymoo.operators.sampling.rnd import BinaryRandomSampling
+from pymoo.operators.crossover.pntx import TwoPointCrossover
+from pymoo.operators.mutation.bitflip import BitflipMutation
 from pymoo.algorithms.moo.nsga2 import NSGA2
 from pymoo.optimize import minimize
-from pymoo.problems import get_problem
-from pymoo.visualization.scatter import Scatter
 from pymoo.core.problem import ElementwiseProblem
+import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 
@@ -25,18 +27,17 @@ class Reformas(ElementwiseProblem):
         out["F"] = [-f1, f2]
 
 problema = Reformas(A, B)
-teste = np.ones(25, dtype=bool)
-print(problema.evaluate(teste))
-print(f'a= {sum(A)}, b= {sum(B)}')
 
-
-'''
 # 2. Configura o NSGA-II com população de tamanho 100
-algorithm = NSGA2(pop_size=100)
+algorithm = NSGA2(pop_size=100, 
+                  sampling=BinaryRandomSampling(), 
+                  crossover=TwoPointCrossover(), 
+                  mutation=BitflipMutation(), 
+                  eliminate_duplicates=True)
 
 # 3. Executa a otimização por 200 gerações
 res = minimize(
-    problem,
+    problema,
     algorithm,
     ('n_gen', 200),
     seed=42,
@@ -44,12 +45,15 @@ res = minimize(
 )
 
 # 4. Exibe os valores dos objetivos na fronteira de Pareto encontrada
+np.set_printoptions(suppress=True)
 print("Soluções encontradas (F1, F2):")
 print(res.F[:5])
 
 # 5. Plota o gráfico da fronteira de Pareto
-plot = Scatter(title="Fronteira de Pareto - NSGA-II")
-plot.add(problem.pareto_front(), plot_type="line", color="black", alpha=0.7, label="Ideal")
-plot.add(res.F, facecolor="none", edgecolor="red", label="NSGA-II")
-plot.show()
-'''
+risco = -(res.F[:, 0])
+custo = res.F[:, 1]
+plt.scatter(custo, risco)
+plt.xlabel("Custo das Obras (R$)")
+plt.ylabel("Risco Estrutural Mitigado")
+plt.title("Fronteira de Pareto - NSGA-II")
+plt.show()
