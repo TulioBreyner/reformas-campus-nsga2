@@ -52,8 +52,37 @@ print(res.F[:5])
 # 5. Plota o gráfico da fronteira de Pareto
 risco = -(res.F[:, 0])
 custo = res.F[:, 1]
+
+def formata_reais(valor, pos=None):
+    if valor == 0:
+        return "R$ 0"
+    if abs(valor) >= 1_000_000:
+        return f"R$ {valor / 1_000_000:.1f} mi".replace(".", ",")
+    return f"R$ {valor / 1_000:.0f} mil"
+
+plt.figure(figsize=(9, 6))
 plt.scatter(custo, risco)
+plt.gca().xaxis.set_major_formatter(formata_reais)
 plt.xlabel("Custo das Obras (R$)")
 plt.ylabel("Risco Estrutural Mitigado")
 plt.title("Fronteira de Pareto - NSGA-II")
+plt.grid(alpha=0.5)
+
+# 6. Grafico com diagonal e joelho
+# Normaliza para a escala 0–1
+risco_norm = (risco - risco.min()) / (risco.max() - risco.min())
+custo_norm = (custo - custo.min()) / (custo.max() - custo.min())
+
+joelho = np.argmax(risco_norm - custo_norm)
+print(f"Joelho: custo {formata_reais(custo[joelho])} | risco mitigado {risco[joelho]:.0f}")
+
+plt.figure(figsize=(9, 6))
+plt.scatter(custo_norm, risco_norm)
+plt.plot([0, 1], [0, 1], linestyle="--", color="gray")
+plt.scatter(custo_norm[joelho], risco_norm[joelho], color="red", s=100)
+plt.xlabel("Custo normalizado")
+plt.ylabel("Risco mitigado normalizado")
+plt.title("Ponto de joelho")
+plt.grid(alpha=0.5)
+
 plt.show()
