@@ -44,12 +44,7 @@ res = minimize(
     verbose=False
 )
 
-# 4. Exibe os valores dos objetivos na fronteira de Pareto encontrada
-np.set_printoptions(suppress=True)
-print("Soluções encontradas (F1, F2):")
-print(res.F[:5])
-
-# 5. Plota o gráfico da fronteira de Pareto
+# 4. Plota o gráfico da fronteira de Pareto
 risco = -(res.F[:, 0])
 custo = res.F[:, 1]
 
@@ -68,13 +63,12 @@ plt.ylabel("Risco Estrutural Mitigado")
 plt.title("Fronteira de Pareto - NSGA-II")
 plt.grid(alpha=0.5)
 
-# 6. Grafico com diagonal e joelho
+# 5. Grafico com diagonal e joelho
 # Normaliza para a escala 0–1
 risco_norm = (risco - risco.min()) / (risco.max() - risco.min())
 custo_norm = (custo - custo.min()) / (custo.max() - custo.min())
 
 joelho = np.argmax(risco_norm - custo_norm)
-print(f"Joelho: custo {formata_reais(custo[joelho])} | risco mitigado {risco[joelho]:.0f}")
 
 plt.figure(figsize=(9, 6))
 plt.scatter(custo_norm, risco_norm)
@@ -84,5 +78,13 @@ plt.xlabel("Custo normalizado")
 plt.ylabel("Risco mitigado normalizado")
 plt.title("Ponto de joelho")
 plt.grid(alpha=0.5)
+
+# 6. Planos para a tomada de decisão (análise no relatorio.md)
+emergencial = np.argmax(risco)                          # maior risco mitigado
+enxuto = np.argmin(np.where(custo > 0, custo, np.inf))  # mais barato, sem contar o plano vazio
+
+for nome, plano in [("Emergencial", emergencial), ("Enxuto", enxuto), ("Joelho", joelho)]:
+    ids = (np.where(res.X[plano])[0] + 1).tolist()
+    print(f"{nome}: {formata_reais(custo[plano])} | risco {risco[plano]:.0f} | obras {ids}")
 
 plt.show()
